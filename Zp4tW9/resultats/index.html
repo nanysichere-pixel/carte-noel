@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Choisis ton menu de Noël : foie gras, plat, cocktail et dessert.">
+<meta name="description" content="Changement au menu : le dessert sera fait maison. À toi de le choisir.">
 <meta property="og:title" content="Résultats du vote de Noël 2026">
-<meta property="og:description" content="Choisis ton menu : foie gras, plat, cocktail et dessert.">
-<meta property="og:image" content="https://nanysichere-pixel.github.io/carte-noel/img/apercu.jpg">
+<meta property="og:description" content="Changement au menu : le dessert sera fait maison. À toi de le choisir.">
+<meta property="og:image" content="https://nanysichere-pixel.github.io/carte-noel/img/apercu.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -50,6 +50,7 @@ img{display:block}
 canvas.poussiere{position:absolute;left:0;top:0;width:100%;height:100svh;z-index:1;pointer-events:none}
 .accueil .contenu{position:relative;z-index:2;width:100%;text-align:center;padding:0 24px calc(38px + env(safe-area-inset-bottom))}
 .kicker{font:600 11px/1.2 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--or)}
+.kicker .flamme{color:#f2a25c}
 .accueil h1{font:400 italic clamp(80px,23vw,124px)/.9 var(--serif);letter-spacing:-.02em;margin:14px 0 0;padding-bottom:.06em}
 .accueil p.intro{color:#ddd3c4;max-width:360px;margin:18px auto 0;font-size:16px;line-height:1.55}
 .duree{color:var(--gris);font-size:13px;margin-top:14px}
@@ -235,12 +236,13 @@ window.google = { script: { get run() {
 </script>
 <script>
 const D = (() => {
-  const S = {"carte": {"entrees": [{"code": "E1", "nom": "Huîtres", "desc": "Mignonnette à l'échalote et au vinaigre de vin rouge, pain de seigle, beurre demi-sel"}, {"code": "E2", "nom": "Saumon fumé", "desc": "Crème ciboulette, citron vert, pointe de wasabi"}], "foie": [{"code": "FG1", "nom": "Le classique", "desc": "Foie gras mi-cuit au Sauternes, chutney d'abricots secs, amandes torréfiées et vanille, brioche toastée"}, {"code": "FG2", "nom": "L'épicé", "desc": "Foie gras mi-cuit au poivre de Timut (notes de pamplemousse), chutney mangue et passion, brioche toastée"}], "familles": [{"code": "viande", "titre": "Les viandes", "court": "Viande", "garniture": "avec la viande"}, {"code": "sj", "titre": "Les Saint-Jacques", "court": "Saint-Jacques", "garniture": "avec les Saint-Jacques"}, {"code": "poisson", "titre": "Les poissons", "court": "Poisson", "garniture": "avec le poisson"}], "plats": [{"code": "V1", "famille": "viande", "nom": "Chapon en deux cuissons", "desc": "Suprême rôti, cuisse en ballotine aux marrons et foie gras, jus au vin jaune"}, {"code": "V3", "famille": "viande", "nom": "Canette laquée", "desc": "Rôtie et laquée au miel d'épices, jus à l'orange sanguine"}, {"code": "V5", "famille": "viande", "nom": "Filet de bœuf", "desc": "Rôti, jus corsé au genièvre, os à moelle gratiné"}, {"code": "SJ1", "famille": "sj", "nom": "Saint-Jacques à la vanille", "desc": "Noix snackées, beurre noisette à la vanille Bourbon"}, {"code": "SJ3", "famille": "sj", "nom": "Saint-Jacques et caviar", "desc": "Juste nacrées, beurre blanc au citron, caviar d'Aquitaine"}, {"code": "PO1", "famille": "poisson", "nom": "Bar de ligne", "desc": "En épais filet, beurre blanc à l'orange sanguine"}, {"code": "PO4", "famille": "poisson", "nom": "Barbue rôtie", "desc": "Jus de volaille au lard"}, {"code": "PO5", "famille": "poisson", "nom": "Cabillaud demi-sel", "desc": "Émulsion au raifort"}], "garnitures": {"viande": [{"code": "GV1", "nom": "Pommes Anna", "desc": "Mille-feuille de pommes de terre au beurre"}, {"code": "GV2", "nom": "Mousseline de vitelotte", "desc": "Pomme de terre violette au beurre noisette"}, {"code": "GV4", "nom": "Courge rôtie", "desc": "Au miel et au romarin"}, {"code": "GV6", "nom": "Gratin dauphinois", "desc": "Crème, ail, pommes de terre fondantes"}], "sj": [{"code": "GS1", "nom": "Mousseline de panais", "desc": "À la vanille"}, {"code": "GS2", "nom": "Fondue de poireaux", "desc": "Au beurre"}, {"code": "GS3", "nom": "Chou-fleur en textures", "desc": "Mousseline, fleurettes rôties, copeaux"}, {"code": "GS4", "nom": "Butternut", "desc": "En mousseline et rôti, noisettes torréfiées"}, {"code": "GS5", "nom": "Risotto", "desc": "Au parmesan affiné"}], "poisson": [{"code": "GP1", "nom": "Ratte écrasée", "desc": "À l'huile d'olive et à la ciboulette"}, {"code": "GP4", "nom": "Lentilles beluga", "desc": "Au lard"}, {"code": "GP5", "nom": "Carottes glacées", "desc": "À l'orange et au cumin"}]}, "cocktails": [{"code": "C3", "nom": "Royal cranberry", "desc": "Pétillant, cranberry et orange sanguine"}, {"code": "C4", "nom": "Gin tonic d'hiver", "desc": "Pamplemousse, genièvre et thym"}, {"code": "C5", "nom": "Pétillant pomme", "desc": "Cidre brut, pomme et clou de girofle"}, {"code": "C6", "nom": "Sangria blanche de Noël", "desc": "Vin blanc, clémentine, pomme, canneberges, cannelle et badiane"}], "desserts": [{"code": "D1", "nom": "Bûche Picard", "desc": "Collection de Noël"}, {"code": "D2", "nom": "Pâtissier de Niort", "desc": "Bûche ou entremets sur commande"}, {"code": "D3", "nom": "Entremets individuels", "desc": "Chez un grossiste pour professionnels"}, {"code": "D4", "nom": "Bûche de grande maison", "desc": "Type Lenôtre"}, {"code": "D5", "nom": "Entremets acheté, finition maison", "desc": "Décor et dressage faits par le chef"}, {"code": "D6", "nom": "Bûche de grande surface", "desc": "Gamme premium"}]}, "images": {"C3": "../../img/C3.jpg", "C3_1200": "../../img/C3_1200.jpg", "C4": "../../img/C4.jpg", "C4_1200": "../../img/C4_1200.jpg", "C5": "../../img/C5.jpg", "C5_1200": "../../img/C5_1200.jpg", "C6": "../../img/C6.jpg", "C6_1200": "../../img/C6_1200.jpg", "DESSERT": "../../img/DESSERT.jpg", "DESSERT_1200": "../../img/DESSERT_1200.jpg", "E1": "../../img/E1.jpg", "E1_1200": "../../img/E1_1200.jpg", "E2": "../../img/E2.jpg", "E2_1200": "../../img/E2_1200.jpg", "ENTETE": "../../img/ENTETE.jpg", "FG1": "../../img/FG1.jpg", "FG1_1200": "../../img/FG1_1200.jpg", "FG2": "../../img/FG2.jpg", "FG2_1200": "../../img/FG2_1200.jpg", "GP1": "../../img/GP1.jpg", "GP1_1200": "../../img/GP1_1200.jpg", "GP4": "../../img/GP4.jpg", "GP4_1200": "../../img/GP4_1200.jpg", "GP5": "../../img/GP5.jpg", "GP5_1200": "../../img/GP5_1200.jpg", "GS1": "../../img/GS1.jpg", "GS1_1200": "../../img/GS1_1200.jpg", "GS2": "../../img/GS2.jpg", "GS2_1200": "../../img/GS2_1200.jpg", "GS3": "../../img/GS3.jpg", "GS3_1200": "../../img/GS3_1200.jpg", "GS4": "../../img/GS4.jpg", "GS4_1200": "../../img/GS4_1200.jpg", "GS5": "../../img/GS5.jpg", "GS5_1200": "../../img/GS5_1200.jpg", "GV1": "../../img/GV1.jpg", "GV1_1200": "../../img/GV1_1200.jpg", "GV2": "../../img/GV2.jpg", "GV2_1200": "../../img/GV2_1200.jpg", "GV4": "../../img/GV4.jpg", "GV4_1200": "../../img/GV4_1200.jpg", "GV6": "../../img/GV6.jpg", "GV6_1200": "../../img/GV6_1200.jpg", "PO1": "../../img/PO1.jpg", "PO1_1200": "../../img/PO1_1200.jpg", "PO4": "../../img/PO4.jpg", "PO4_1200": "../../img/PO4_1200.jpg", "PO5": "../../img/PO5.jpg", "PO5_1200": "../../img/PO5_1200.jpg", "SJ1": "../../img/SJ1.jpg", "SJ1_1200": "../../img/SJ1_1200.jpg", "SJ3": "../../img/SJ3.jpg", "SJ3_1200": "../../img/SJ3_1200.jpg", "V1": "../../img/V1.jpg", "V1_1200": "../../img/V1_1200.jpg", "V3": "../../img/V3.jpg", "V3_1200": "../../img/V3_1200.jpg", "V5": "../../img/V5.jpg", "V5_1200": "../../img/V5_1200.jpg", "ENTETE_PORTRAIT": "../../img/ENTETE_PORTRAIT.jpg", "E1_312": "../../img/E1_312.jpg", "E2_312": "../../img/E2_312.jpg"}, "tables": {"k7Rm2q": ["Nanou", "Cédric", "Axou", "Zak", "Margot", "Nany"], "Zp4tW9": ["Sandrine", "Stéphane", "Kevin", "O'Neill", "Lauryne", "Margot", "Nany"]}, "api": "https://script.google.com/macros/s/AKfycbz-8HgeyFjYoKg6OSjmKi86JOH2BT3XiTpbRnozBhDN6IiJu1fVNLUSl6cGyDVavz3r/exec"}, q = new URLSearchParams(location.search), t = q.get('t') || "Zp4tW9", noms = S.tables[t];
+  const S = {"carte": {"entrees": [{"code": "E1", "nom": "Huîtres", "desc": "Mignonnette à l'échalote et au vinaigre de vin rouge, pain de seigle, beurre demi-sel"}, {"code": "E2", "nom": "Saumon fumé", "desc": "Crème ciboulette, citron vert, pointe de wasabi"}], "foie": [{"code": "FG1", "nom": "Le classique", "desc": "Foie gras mi-cuit au Sauternes, chutney d'abricots secs, amandes torréfiées et vanille, brioche toastée"}, {"code": "FG2", "nom": "L'épicé", "desc": "Foie gras mi-cuit au poivre de Timut (notes de pamplemousse), chutney mangue et passion, brioche toastée"}], "familles": [{"code": "viande", "titre": "Les viandes", "court": "Viande", "garniture": "avec la viande"}, {"code": "sj", "titre": "Les Saint-Jacques", "court": "Saint-Jacques", "garniture": "avec les Saint-Jacques"}, {"code": "poisson", "titre": "Les poissons", "court": "Poisson", "garniture": "avec le poisson"}], "plats": [{"code": "V1", "famille": "viande", "nom": "Chapon en deux cuissons", "desc": "Suprême rôti, cuisse en ballotine aux marrons et foie gras, jus au vin jaune"}, {"code": "V3", "famille": "viande", "nom": "Canette laquée", "desc": "Rôtie et laquée au miel d'épices, jus à l'orange sanguine"}, {"code": "V5", "famille": "viande", "nom": "Filet de bœuf", "desc": "Rôti, jus corsé au genièvre, os à moelle gratiné"}, {"code": "SJ1", "famille": "sj", "nom": "Saint-Jacques à la vanille", "desc": "Noix snackées, beurre noisette à la vanille Bourbon"}, {"code": "SJ3", "famille": "sj", "nom": "Saint-Jacques et caviar", "desc": "Juste nacrées, beurre blanc au citron, caviar d'Aquitaine"}, {"code": "PO1", "famille": "poisson", "nom": "Bar de ligne", "desc": "En épais filet, beurre blanc à l'orange sanguine"}, {"code": "PO4", "famille": "poisson", "nom": "Barbue rôtie", "desc": "Jus de volaille au lard"}, {"code": "PO5", "famille": "poisson", "nom": "Cabillaud demi-sel", "desc": "Émulsion au raifort"}], "garnitures": {"viande": [{"code": "GV1", "nom": "Pommes Anna", "desc": "Mille-feuille de pommes de terre au beurre"}, {"code": "GV2", "nom": "Mousseline de vitelotte", "desc": "Pomme de terre violette au beurre noisette"}, {"code": "GV4", "nom": "Courge rôtie", "desc": "Au miel et au romarin"}, {"code": "GV6", "nom": "Gratin dauphinois", "desc": "Crème, ail, pommes de terre fondantes"}], "sj": [{"code": "GS1", "nom": "Mousseline de panais", "desc": "À la vanille"}, {"code": "GS2", "nom": "Fondue de poireaux", "desc": "Au beurre"}, {"code": "GS3", "nom": "Chou-fleur en textures", "desc": "Mousseline, fleurettes rôties, copeaux"}, {"code": "GS4", "nom": "Butternut", "desc": "En mousseline et rôti, noisettes torréfiées"}, {"code": "GS5", "nom": "Risotto", "desc": "Au parmesan affiné"}], "poisson": [{"code": "GP1", "nom": "Ratte écrasée", "desc": "À l'huile d'olive et à la ciboulette"}, {"code": "GP4", "nom": "Lentilles beluga", "desc": "Au lard"}, {"code": "GP5", "nom": "Carottes glacées", "desc": "À l'orange et au cumin"}]}, "cocktails": [{"code": "C3", "nom": "Royal cranberry", "desc": "Pétillant, cranberry et orange sanguine"}, {"code": "C4", "nom": "Gin tonic d'hiver", "desc": "Pamplemousse, genièvre et thym"}, {"code": "C5", "nom": "Pétillant pomme", "desc": "Cidre brut, pomme et clou de girofle"}, {"code": "C6", "nom": "Sangria blanche de Noël", "desc": "Vin blanc, clémentine, pomme, canneberges, cannelle et badiane"}], "cocktailsRetenus": ["C3", "C6"], "desserts": [{"code": "DM1", "nom": "L'Opéra en grain de café", "desc": "Biscuit aux amandes imbibé de café, crème au beurre café, ganache chocolat noir, glaçage miroir, dressé à l'assiette"}, {"code": "DM2", "nom": "La Pavlova en goutte d'eau", "desc": "Meringue croquante, crème légère, sorbet clémentine, pamplemousse et kumquats confits"}]}, "images": {"C3": "../../img/C3.jpg", "C3_1200": "../../img/C3_1200.jpg", "C4": "../../img/C4.jpg", "C4_1200": "../../img/C4_1200.jpg", "C5": "../../img/C5.jpg", "C5_1200": "../../img/C5_1200.jpg", "C6": "../../img/C6.jpg", "C6_1200": "../../img/C6_1200.jpg", "DESSERT": "../../img/DESSERT.jpg", "DESSERT_1200": "../../img/DESSERT_1200.jpg", "DM1": "../../img/DM1.jpg", "DM1_1200": "../../img/DM1_1200.jpg", "DM2": "../../img/DM2.jpg", "DM2_1200": "../../img/DM2_1200.jpg", "E1": "../../img/E1.jpg", "E1_1200": "../../img/E1_1200.jpg", "E2": "../../img/E2.jpg", "E2_1200": "../../img/E2_1200.jpg", "ENTETE": "../../img/ENTETE.jpg", "FG1": "../../img/FG1.jpg", "FG1_1200": "../../img/FG1_1200.jpg", "FG2": "../../img/FG2.jpg", "FG2_1200": "../../img/FG2_1200.jpg", "GP1": "../../img/GP1.jpg", "GP1_1200": "../../img/GP1_1200.jpg", "GP4": "../../img/GP4.jpg", "GP4_1200": "../../img/GP4_1200.jpg", "GP5": "../../img/GP5.jpg", "GP5_1200": "../../img/GP5_1200.jpg", "GS1": "../../img/GS1.jpg", "GS1_1200": "../../img/GS1_1200.jpg", "GS2": "../../img/GS2.jpg", "GS2_1200": "../../img/GS2_1200.jpg", "GS3": "../../img/GS3.jpg", "GS3_1200": "../../img/GS3_1200.jpg", "GS4": "../../img/GS4.jpg", "GS4_1200": "../../img/GS4_1200.jpg", "GS5": "../../img/GS5.jpg", "GS5_1200": "../../img/GS5_1200.jpg", "GV1": "../../img/GV1.jpg", "GV1_1200": "../../img/GV1_1200.jpg", "GV2": "../../img/GV2.jpg", "GV2_1200": "../../img/GV2_1200.jpg", "GV4": "../../img/GV4.jpg", "GV4_1200": "../../img/GV4_1200.jpg", "GV6": "../../img/GV6.jpg", "GV6_1200": "../../img/GV6_1200.jpg", "PO1": "../../img/PO1.jpg", "PO1_1200": "../../img/PO1_1200.jpg", "PO4": "../../img/PO4.jpg", "PO4_1200": "../../img/PO4_1200.jpg", "PO5": "../../img/PO5.jpg", "PO5_1200": "../../img/PO5_1200.jpg", "SJ1": "../../img/SJ1.jpg", "SJ1_1200": "../../img/SJ1_1200.jpg", "SJ3": "../../img/SJ3.jpg", "SJ3_1200": "../../img/SJ3_1200.jpg", "V1": "../../img/V1.jpg", "V1_1200": "../../img/V1_1200.jpg", "V3": "../../img/V3.jpg", "V3_1200": "../../img/V3_1200.jpg", "V5": "../../img/V5.jpg", "V5_1200": "../../img/V5_1200.jpg", "ENTETE_PORTRAIT": "../../img/ENTETE_PORTRAIT.jpg", "E1_312": "../../img/E1_312.jpg", "E2_312": "../../img/E2_312.jpg"}, "tables": {"k7Rm2q": ["Nanou", "Cédric", "Axou", "Zak", "Margot", "Nany"], "Zp4tW9": ["Sandrine", "Stéphane", "Kevin", "O'Neill", "Lauryne", "Margot", "Nany"]}, "api": "https://script.google.com/macros/s/AKfycbz-8HgeyFjYoKg6OSjmKi86JOH2BT3XiTpbRnozBhDN6IiJu1fVNLUSl6cGyDVavz3r/exec"}, q = new URLSearchParams(location.search), t = q.get('t') || "Zp4tW9", noms = S.tables[t];
   return { vue: noms ? (q.get('vue') === 'resultats' || true ? 'resultats' : 'vote') : 'sans_lien', jeton: noms ? t : '', noms: noms || [],
-    votants: [], carte: S.carte, images: S.images, clos: false, fin: '', api: S.api };
+    votants: [], votantsDessert: [], menu: null, detail: [], etatPret: false, carte: S.carte, images: S.images, clos: false, fin: '', api: S.api };
 })();
 const C = D.carte;
-const etat = { etape: 0, prenom: null, foie: null, plat: null, garn: [], cocktails: [], dessert: null, remarques: '' };
+const etat = { etape: 0, prenom: null, foie: null, plat: null, garn: [], dessert: null, remarques: '' };
+D.votantsDessert = D.votantsDessert || []; D.detail = D.detail || [];
 const app = document.getElementById('app');
 const bas = document.getElementById('bas');
 let envoiEnCours = false, menuDejaVu = false, dernierRes = null;
@@ -266,16 +268,15 @@ function photo(code, extra, vignette) {
   const jeu = t ? ` srcset="${f(t)} 1200w, ${f(u)} 1536w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"` : '';
   return `<img src="${f(t || u)}"${jeu} alt="" decoding="async" ${extra || ''} onload="this.classList.add('vu')" ${panne}>`;
 }
-const ETAPES = [
-  { id: 'accueil', ok: () => true },
-  { id: 'prenom', ok: () => !!etat.prenom, aide: 'Choisis ton prénom' },
-  { id: 'entree', ok: () => !!etat.foie, aide: 'Choisis ton foie gras' },
-  { id: 'plat', ok: () => !!etat.plat, aide: 'Choisis ton plat' },
-  { id: 'garniture', ok: () => etat.garn.length > 0, aide: 'Choisis au moins un accompagnement' },
-  { id: 'cocktail', ok: () => etat.cocktails.length > 0, aide: 'Choisis au moins un cocktail' },
-  { id: 'dessert', ok: () => !!etat.dessert, aide: 'Choisis ton dessert' },
-  { id: 'recap', ok: () => true }
-];
+const aDejaVote = () => !!etat.prenom && D.votants.includes(etat.prenom);
+const etapes = () => aDejaVote() ? ['accueil', 'prenom', 'dessert', 'recap'] : ['accueil', 'prenom', 'entree', 'plat', 'garniture', 'dessert', 'recap'];
+const idEtape = () => etapes()[etat.etape];
+const OK = { accueil: () => true, prenom: () => !!etat.prenom, entree: () => !!etat.foie, plat: () => !!etat.plat,
+  garniture: () => etat.garn.length > 0, dessert: () => !!etat.dessert, recap: () => true };
+const AIDE = { prenom: 'Choisis ton prénom', entree: 'Choisis ton foie gras', plat: 'Choisis ton plat',
+  garniture: 'Choisis au moins un accompagnement', dessert: 'Choisis ton dessert' };
+const gagne = g => !g || !g.noms.length ? '' : g.egalite ? g.noms.join(' ou ') + ' (le chef tranchera)' : g.noms[0];
+const monVote = () => D.detail.find(d => d.prenom === etat.prenom) || null;
 
 function carte(o, choisi, act, multi, k) {
   const p = photo(o.code, k < 2 ? 'fetchpriority="high"' : 'loading="lazy"');
@@ -289,12 +290,16 @@ function carte(o, choisi, act, multi, k) {
 const titre = (h2, sous) => `<div class="titre-etape"><h2 tabindex="-1">${h2}</h2>${sous ? `<p class="sous">${sous}</p>` : ''}</div>`;
 
 function vueEtape() {
-  const e = ETAPES[etat.etape].id;
+  const e = idEtape();
   if (e === 'prenom') {
-    const deja = etat.prenom && D.votants.includes(etat.prenom);
+    const etiquette = n => D.votantsDessert.includes(n) ? '<small>dessert choisi</small>' : D.votants.includes(n) ? '<small>menu voté</small>' : '';
+    const avis = !etat.prenom ? '' : D.etatPret === false ? `<p class="avis">Un instant : on regarde si tu as déjà voté…</p>`
+      : D.votantsDessert.includes(etat.prenom)
+      ? `<p class="avis">Tu as déjà choisi ton dessert : ton nouveau choix remplacera l'ancien.</p>`
+      : aDejaVote() ? `<p class="avis">Ton menu est enregistré et validé. Il ne te reste que le dessert à choisir.</p>`
+      : `<p class="avis">Tu n'as pas encore voté : foie gras, plat, accompagnement, puis le dessert.</p>`;
     return titre('Qui vote ?', 'Touche ton prénom.') +
-      `<div class="noms">${D.noms.map(n => `<button type="button" class="nom" aria-pressed="${etat.prenom === n}" data-act="prenom" data-code="${esc(n)}"><span>${esc(n)}</span>${D.votants.includes(n) ? '<small>a déjà voté</small>' : ''}</button>`).join('')}</div>` +
-      (deja ? `<p class="avis">Tu as déjà voté : ton nouveau choix remplacera l'ancien.</p>` : '');
+      `<div class="noms">${D.noms.map(n => `<button type="button" class="nom" aria-pressed="${etat.prenom === n}" data-act="prenom" data-code="${esc(n)}"><span>${esc(n)}</span>${etiquette(n)}</button>`).join('')}</div>` + avis;
   }
   if (e === 'entree') return titre('L\'entrée', 'Huîtres et saumon fumé pour tout le monde. À toi de choisir le foie gras.') +
     `<div class="grille">${C.entrees.map(o => `<div class="inclus">${photo(o.code, 'loading="lazy"', true)}<div><h3>${esc(o.nom)}</h3><p>${esc(o.desc)}</p></div></div>`).join('')}</div>
@@ -303,37 +308,47 @@ function vueEtape() {
     C.familles.map((fa, j) => `<div class="rubrique">${esc(fa.titre)}</div><div class="grille">${C.plats.filter(p => p.famille === fa.code).map((o, k) => carte(o, etat.plat === o.code, 'plat', false, j ? 9 : k)).join('')}</div>`).join('');
   if (e === 'garniture') return titre('L\'accompagnement', `Pour aller avec : ${esc(platChoisi().nom)}. Plusieurs choix possibles.`) +
     `<div class="grille">${C.garnitures[famPlat()].map((o, k) => carte(o, etat.garn.includes(o.code), 'garn', true, k)).join('')}</div>`;
-  if (e === 'cocktail') return titre('Le cocktail', 'Plusieurs choix possibles. Chacun existe aussi sans alcool.') +
-    `<div class="grille deux">${C.cocktails.map((o, k) => carte(o, etat.cocktails.includes(o.code), 'cocktail', true, k)).join('')}</div>`;
-  if (e === 'dessert') return titre('Le dessert', 'Il sera acheté ou commandé : choisis la formule qui te tente.') +
-    (D.images.DESSERT ? `<div class="choix" style="pointer-events:none;margin-bottom:16px"><div class="photo">${photo('DESSERT', 'fetchpriority="high"')}</div></div>` : '') +
-    `<div class="grille">${C.desserts.map(o => carte(o, etat.dessert === o.code, 'dessert', false, 9)).join('')}</div>`;
+  if (e === 'dessert') return titre('Le dessert', 'Fait maison par le chef. Deux créations, un seul choix.') +
+    `<div class="grille">${C.desserts.map((o, k) => carte(o, etat.dessert === o.code, 'dessert', false, k)).join('')}</div>`;
   if (e === 'recap') {
-    const p = platChoisi();
-    const g = etat.garn.map(c => chercher(C.garnitures[p.famille], c).nom).join(', ');
-    const ck = etat.cocktails.map(c => chercher(C.cocktails, c).nom).join(', ');
     const modif = (et, quoi) => `<button type="button" class="modif" data-act="aller" data-code="${et}">modifier ${quoi}</button>`;
-    const bloc = (rub, mets, det, liens) => `<div class="bloc"><div class="rub">${rub}</div><div class="mets">${mets}</div>${det ? `<div class="det">${det}</div>` : ''}<div>${liens}</div></div>`;
+    const bloc = (rub, mets, det, liens) => `<div class="bloc"><div class="rub">${rub}</div><div class="mets">${mets}</div>${det ? `<div class="det">${det}</div>` : ''}<div>${liens || ''}</div></div>`;
     const anime = !menuDejaVu; menuDejaVu = true;
-    return titre('Ton menu', 'Relis, puis valide.') +
+    let entree, plat, sous = 'Relis, puis valide.';
+    if (aDejaVote()) {
+      const m = D.menu, v = monVote();
+      if (m && m.complet) {
+        entree = bloc('L\'entrée', 'Huîtres, saumon fumé', 'Foie gras : ' + esc(gagne(m.foie).toLowerCase()));
+        plat = bloc('Le plat', esc(gagne(m.plat)), esc(gagne(m.garn)));
+        sous = 'Le menu de ta table est validé. Choisis ton dessert, puis valide.';
+      } else {
+        entree = bloc('L\'entrée', 'Huîtres, saumon fumé', v ? 'Foie gras : ' + esc(v.foie.toLowerCase()) : '');
+        plat = bloc('Le plat', v ? esc(v.plat) : '', v ? esc(v.garn) : '');
+        sous = 'Ton vote pour le menu est enregistré. Le menu de la table sera fixé quand tout le monde aura voté.';
+      }
+    } else {
+      const p = platChoisi();
+      const g = etat.garn.map(c => chercher(C.garnitures[p.famille], c).nom).join(', ');
+      entree = bloc('L\'entrée', 'Huîtres, saumon fumé', 'Foie gras : ' + esc(chercher(C.foie, etat.foie).nom.toLowerCase()), modif('entree', 'le foie gras'));
+      plat = bloc('Le plat', esc(p.nom), esc(g), modif('plat', 'le plat') + modif('garniture', 'l\'accompagnement'));
+    }
+    return titre('Ton menu', sous) +
       `<div class="menu"${anime ? '' : ' style="animation:none"'}><div class="kicker">Noël 2026</div><div class="entete or-texte"${anime ? '' : ' style="animation:none;background-position:0 0"'}>Menu</div><div class="pour">pour ${esc(etat.prenom)}</div>
-        ${bloc('L\'entrée', 'Huîtres, saumon fumé', 'Foie gras : ' + esc(chercher(C.foie, etat.foie).nom.toLowerCase()), modif(2, 'le foie gras'))}
-        ${bloc('Le plat', esc(p.nom), esc(g), modif(3, 'le plat') + modif(4, 'l\'accompagnement'))}
-        ${bloc('Le cocktail', esc(ck), '', modif(5, 'le cocktail'))}
-        ${bloc('Le dessert', esc(chercher(C.desserts, etat.dessert).nom), '', modif(6, 'le dessert'))}
+        ${entree}${plat}
+        ${bloc('Les cocktails', esc(liste((C.cocktailsRetenus || []).map(c => chercher(C.cocktails, c).nom))), 'avec ou sans alcool')}
+        ${bloc('Le dessert', esc(chercher(C.desserts, etat.dessert).nom), 'fait maison par le chef', modif('dessert', 'le dessert'))}
         <div class="filet"></div></div>
        <label class="champ" for="rq">Allergies ou remarques <span>(facultatif, visible par ta table)</span></label>
        <textarea id="rq" maxlength="500" placeholder="Une allergie, un régime, un mot pour le chef…">${esc(etat.remarques)}</textarea>
        <p class="erreur" id="err" role="alert" hidden></p>`;
   }
 }
-
 function vueAccueil(message, bouton) {
   app.innerHTML = `<section class="accueil">${photo('ENTETE', 'fetchpriority="high"')}<canvas class="poussiere"></canvas>
-    <div class="contenu"><div class="kicker">Noël 2026</div><h1 class="or-texte">La Carte</h1>
+    <div class="contenu"><div class="kicker">Noël 2026 <span class="flamme">· Changement au menu</span></div><h1 class="or-texte">La Carte</h1>
     <p class="intro">${message}</p>
-    ${bouton ? `<div class="appel" style="max-width:460px;margin:26px auto 0"><button type="button" class="btn go" style="width:100%" data-act="suivant">${bouton}</button></div><div class="duree">Cinq choix, deux minutes.</div>` : ''}</div></section>`;
-  poussiere(app.querySelector('canvas'), false);
+    ${bouton ? `<div class="appel" style="max-width:460px;margin:26px auto 0"><button type="button" class="btn go" style="width:100%" data-act="suivant">${bouton}</button></div><div class="duree">Deux créations du chef, un seul choix.</div>` : ''}</div></section>`;
+  poussiere(app.querySelector('canvas'), false, true);
   bas.hidden = true;
 }
 
@@ -341,23 +356,30 @@ function rendre() {
   if (D.vue === 'sans_lien') return vueAccueil('Pour voter, ouvre le lien reçu sur WhatsApp.', '');
   if (D.vue === 'resultats') return chargerResultats();
   if (D.clos) return vueAccueil('Le vote est clos. Merci à tous !', '');
-  if (etat.etape === 0) return vueAccueil('Choisis ce qui te fait envie pour le repas de Noël. On servira les plats qui ont le plus de voix.', 'Choisir mon menu');
-  const n = etat.etape;
-  const points = ETAPES.slice(1).map((_, k) => `<i class="${k + 1 < n ? 'fait' : k + 1 === n ? 'ici' : ''}"></i>`).join('');
-  app.innerHTML = `<div class="haut"><div class="wrap"><span class="marque">La Carte</span><span class="points" role="img" aria-label="Étape ${n} sur ${ETAPES.length - 1}">${points}</span></div></div>
+  if (etat.etape === 0) {
+    const tous = D.noms.length && D.noms.every(n => D.votants.includes(n));
+    const annonce = 'Après réflexion, c\'est moi qui ferai le dessert. Voici ce que je vous propose, à vous de choisir.';
+    return tous
+      ? vueAccueil(annonce + ' Votre menu est déjà enregistré : vous ne choisissez plus que le dessert.', 'Choisir mon dessert')
+      : vueAccueil(annonce + ' Si tu as déjà voté, ton menu est enregistré : tu ne choisis plus que le dessert. Sinon, tu choisis aussi ton menu.', 'Choisir');
+  }
+  const n = etat.etape, total = etapes().length - 1;
+  const points = etapes().slice(1).map((_, k) => `<i class="${k + 1 < n ? 'fait' : k + 1 === n ? 'ici' : ''}"></i>`).join('');
+  app.innerHTML = `<div class="haut"><div class="wrap"><span class="marque">La Carte</span><span class="points" role="img" aria-label="Étape ${n} sur ${total}">${points}</span></div></div>
     <section class="etape"><div class="wrap">${vueEtape()}</div></section>`;
   majBas();
 }
 
 function majBas() {
-  const i = etat.etape, et = ETAPES[i];
+  const id = idEtape(), attente = id === 'prenom' && D.etatPret === false, ok = OK[id]() && !attente;
   bas.hidden = false;
   const recul = `<button type="button" class="btn retour" data-act="retour" aria-label="Retour">‹</button>`;
-  const libelle = et.id === 'recap' ? 'Valider mon vote' : (et.ok() ? 'Continuer' : et.aide);
-  bas.innerHTML = recul + `<button type="button" class="btn go" data-act="suivant" ${et.ok() ? '' : 'disabled'}>${libelle}</button>`;
+  const libelle = id === 'recap' ? 'Valider mon choix' : attente && etat.prenom ? 'Un instant…' : (ok ? 'Continuer' : AIDE[id]);
+  bas.innerHTML = recul + `<button type="button" class="btn go" data-act="suivant" ${ok ? '' : 'disabled'}>${libelle}</button>`;
 }
 
 function aller(i) {
+  if (typeof i === 'string') i = Math.max(0, etapes().indexOf(i));
   etat.etape = i; rendre(); window.scrollTo(0, 0);
   const h = app.querySelector('.titre-etape h2'); if (h) h.focus({ preventScroll: true });
 }
@@ -371,16 +393,15 @@ document.addEventListener('click', ev => {
   if (act === 'foie') etat.foie = code;
   else if (act === 'plat') { const avant = famPlat(); etat.plat = code; if (famPlat() !== avant) etat.garn = []; }
   else if (act === 'garn') basculer(etat.garn, code);
-  else if (act === 'cocktail') basculer(etat.cocktails, code);
   else if (act === 'dessert') etat.dessert = code;
   else if (act === 'retour') { garderRemarques(); return aller(etat.etape - 1); }
-  else if (act === 'aller') { garderRemarques(); return aller(+code); }
-  else if (act === 'suivant') { return ETAPES[etat.etape].id === 'recap' ? envoyer() : aller(etat.etape + 1); }
+  else if (act === 'aller') { garderRemarques(); return aller(code); }
+  else if (act === 'suivant') { return idEtape() === 'recap' ? envoyer() : aller(etat.etape + 1); }
   else if (act === 'resultats') { D.vue = 'resultats'; return rendre(); }
-  else if (act === 'revoter') { D.vue = 'vote'; return aller(etat.prenom ? 2 : 1); }
+  else if (act === 'revoter') { D.vue = 'vote'; return aller(etat.prenom ? 'dessert' : 'prenom'); }
   document.querySelectorAll(`[data-act="${act}"]`).forEach(x => {
     const c = x.dataset.code;
-    const on = act === 'garn' ? etat.garn.includes(c) : act === 'cocktail' ? etat.cocktails.includes(c) : etat[act] === c;
+    const on = act === 'garn' ? etat.garn.includes(c) : etat[act] === c;
     x.setAttribute('aria-pressed', on);
   });
   majBas();
@@ -396,8 +417,8 @@ function envoyer() {
   const err = document.getElementById('err'); err.hidden = true;
   google.script.run
     .withSuccessHandler(r => { envoiEnCours = false; vueMerci(r); })
-    .withFailureHandler(e => { envoiEnCours = false; err.textContent = (e && e.message) || 'L\'envoi n\'est pas passé. Vérifie ta connexion, puis touche à nouveau « Valider mon vote ».'; err.hidden = false; go.disabled = false; go.textContent = 'Valider mon vote'; })
-    .enregistrerVote({ jeton: D.jeton, prenom: etat.prenom, foie: etat.foie, plat: etat.plat, garn: etat.garn, cocktails: etat.cocktails, dessert: etat.dessert, remarques: etat.remarques });
+    .withFailureHandler(e => { envoiEnCours = false; err.textContent = (e && e.message) || 'L\'envoi n\'est pas passé. Vérifie ta connexion, puis touche à nouveau « Valider mon choix ».'; err.hidden = false; go.disabled = false; go.textContent = 'Valider mon choix'; })
+    .enregistrerVote({ jeton: D.jeton, prenom: etat.prenom, foie: etat.foie, plat: etat.plat, garn: etat.garn, dessert: etat.dessert, remarques: etat.remarques });
 }
 const liste = t => t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1];
 function suiviChoix(res) {
@@ -416,11 +437,10 @@ function suiviChoix(res) {
       <div class="etat${o.tete ? ' tete' : ''}">${etatTxt}</div><div class="avec">${avec}</div></div>`;
   };
   const fam = famPlat();
-  return ligne('Le foie gras', 'foie', etat.foie, 'foie') +
+  return ligne('Le dessert', 'dessert', etat.dessert, 'dessert') + (!etat.plat ? '' :
+    ligne('Le foie gras', 'foie', etat.foie, 'foie') +
     ligne('Le plat', 'plat', etat.plat, 'plat') +
-    etat.garn.map(c => ligne('L\'accompagnement', 'garn_' + fam, c, 'garn')).join('') +
-    etat.cocktails.map(c => ligne('Le cocktail', 'cocktail', c, 'cocktails')).join('') +
-    ligne('Le dessert', 'dessert', etat.dessert, 'dessert');
+    etat.garn.map(c => ligne('L\'accompagnement', 'garn_' + fam, c, 'garn')).join(''));
 }
 
 function choixDesAutres(res) {
@@ -428,31 +448,33 @@ function choixDesAutres(res) {
   if (!autres.length) return `<p class="vide">Tu es le premier à voter. Rouvre ce lien plus tard : tu verras ici les choix des autres.</p>`;
   return autres.map(d => `<div class="pers"><h4>${esc(d.prenom)}</h4>
     <p><b>Foie gras</b> ${esc(d.foie)}</p><p><b>Plat</b> ${esc(d.plat)} <span style="color:var(--gris2)">(${esc(d.garn)})</span></p>
-    <p><b>Cocktail</b> ${esc(d.cocktails)}</p><p><b>Dessert</b> ${esc(d.dessert)}</p></div>`).join('');
+    <p><b>Dessert</b> ${d.dessert ? esc(d.dessert) : '<span style="color:var(--gris2)">pas encore choisi</span>'}</p></div>`).join('');
 }
 
 const SCEAU = `<div class="sceau"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M12 25 L21 34 L37 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
 
 function vueMerci(r) {
   if (!D.votants.includes(etat.prenom)) D.votants.push(etat.prenom);
+  if (!D.votantsDessert.includes(etat.prenom)) D.votantsDessert.push(etat.prenom);
+  if (r.res) { D.detail = r.res.detail; D.menu = r.res.menu; }
   dernierRes = r.res || null;
   bas.hidden = true;
-  const manquent = r.res ? r.res.noms.filter(x => !r.res.votants.includes(x)) : [];
+  const manquent = r.res ? r.res.noms.filter(x => !r.res.votantsDessert.includes(x)) : [];
   app.innerHTML = `<section class="merci"><canvas class="poussiere"></canvas><div class="wrap">
     ${SCEAU}<h2>Merci, <span>${esc(etat.prenom)}</span>.</h2>
-    <p role="status">${r.remplace ? 'Ton vote a bien été modifié.' : 'Ton menu est enregistré.'}</p>
-    <div class="compteur"><div class="chiffre">${r.nbVotants}<span> / ${r.total}</span></div><p>${r.nbVotants > 1 ? 'convives ont voté' : 'convive a voté'}${manquent.length ? `. On attend encore ${esc(liste(manquent))}.` : '. Tout le monde a voté !'}</p>
+    <p role="status">${r.remplace ? 'Ton dessert est enregistré.' : 'Ton menu et ton dessert sont enregistrés.'}</p>
+    <div class="compteur"><div class="chiffre">${r.nbVotants}<span> / ${r.total}</span></div><p>${r.nbVotants > 1 ? 'convives ont choisi leur dessert' : 'convive a choisi son dessert'}${manquent.length ? `. On attend encore ${esc(liste(manquent))}.` : '. Tout le monde a choisi !'}</p>
       <div class="barre-p"><i></i></div></div>
     ${r.res ? `<div class="rubrique" style="margin-top:44px">Où en sont tes choix</div><div class="suivis">${suiviChoix(r.res)}</div>
       <div class="rubrique" style="margin-top:38px">Ce que les autres ont choisi</div><div style="text-align:left">${choixDesAutres(r.res)}</div>` : ''}
     <div class="liens"><button type="button" class="lien" data-act="resultats">Voir tous les résultats</button>
-      <button type="button" class="lien discret" data-act="revoter">Modifier mon vote</button></div>
+      <button type="button" class="lien discret" data-act="revoter">Changer de dessert</button></div>
   </div></section>`;
   window.scrollTo(0, 0);
   requestAnimationFrame(() => setTimeout(() => { const i = app.querySelector('.barre-p i'); if (i) i.style.transform = `scaleX(${r.nbVotants / r.total})`; }, 500));
   poussiere(app.querySelector('canvas'), true);
 }
-function poussiere(cv, eclat) {
+function poussiere(cv, eclat, braise) {
   if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
   let W, H;
@@ -460,11 +482,14 @@ function poussiere(cv, eclat) {
   taille(); addEventListener('resize', taille);
   const halo = document.createElement('canvas'); halo.width = halo.height = 32;
   const hc = halo.getContext('2d'), g = hc.createRadialGradient(16, 16, 0, 16, 16, 16);
-  g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(.18, 'rgba(236,210,150,.95)'); g.addColorStop(.45, 'rgba(236,210,150,.25)'); g.addColorStop(1, 'rgba(236,210,150,0)');
+  if (braise) { g.addColorStop(0, 'rgba(255,236,190,1)'); g.addColorStop(.2, 'rgba(255,166,72,.95)'); g.addColorStop(.5, 'rgba(232,96,30,.3)'); g.addColorStop(1, 'rgba(200,60,20,0)'); }
+  else { g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(.18, 'rgba(236,210,150,.95)'); g.addColorStop(.45, 'rgba(236,210,150,.25)'); g.addColorStop(1, 'rgba(236,210,150,0)'); }
   hc.fillStyle = g; hc.fillRect(0, 0, 32, 32);
-  const N = eclat ? 70 : 36;
+  const N = eclat ? 70 : braise ? 44 : 36;
   const pts = Array.from({ length: N }, () => eclat
     ? { x: W / 2, y: 104, vx: (Math.random() - .5) * 7, vy: -Math.random() * 6 - 1.5, r: Math.random() * 1.8 + .7, a: 1, t: Math.random() * 6 }
+    : braise
+    ? { x: Math.random() * W, y: H * (.35 + Math.random() * .7), vx: (Math.random() - .5) * .3, vy: -Math.random() * .9 - .35, r: Math.random() * 1.4 + .5, a: Math.random() * .6 + .4, t: Math.random() * 6 }
     : { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .15, vy: -Math.random() * .35 - .08, r: Math.random() * 1.6 + .4, a: Math.random() * .7 + .2, t: Math.random() * 6 });
   const fin = () => { removeEventListener('resize', taille); ctx.clearRect(0, 0, W, H); };
   (function boucle() {
@@ -473,12 +498,13 @@ function poussiere(cv, eclat) {
     ctx.clearRect(0, 0, W, H);
     let vivantes = 0;
     for (const p of pts) {
-      p.t += .03; p.x += p.vx; p.y += p.vy;
+      p.t += braise ? .09 : .03; p.x += p.vx + (braise ? Math.sin(p.t * .7) * .35 : 0); p.y += p.vy;
       if (eclat) { p.vy += .1; p.vx *= .99; p.a *= .975; }
       else if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
       if (p.a < .02 || p.y > H + 20) continue;
       vivantes++;
-      const d = p.r * 7; ctx.globalAlpha = Math.max(0, Math.min(1, p.a * (.6 + .4 * Math.sin(p.t)))); ctx.drawImage(halo, p.x - d / 2, p.y - d / 2, d, d);
+      const fond = braise ? Math.min(1, Math.max(0, p.y / (H * .55))) : 1;   // les braises s'éteignent en montant
+      const d = p.r * 7; ctx.globalAlpha = Math.max(0, Math.min(1, fond * p.a * (.6 + .4 * Math.sin(p.t)))); ctx.drawImage(halo, p.x - d / 2, p.y - d / 2, d, d);
     }
     ctx.globalAlpha = 1;
     if (eclat && !vivantes) return fin();
@@ -497,29 +523,49 @@ function chargerResultats() {
 }
 
 function afficherResultats(r) {
-  const n = r.votants.length, t = r.noms.length;
+  const n = r.votants.length, t = r.noms.length, vd = r.votantsDessert || [], nd = vd.length;
   const statut = r.clos ? 'Vote clos : résultats définitifs.' : 'Résultats provisoires : ils évoluent à chaque vote.';
-  const part = `<div class="participation"><div class="chiffre">${n}<span> / ${t}</span></div><p class="sous">${n > 1 ? 'ont voté' : 'a voté'}. ${statut}</p>
-    <div class="qui">${r.noms.map(x => `<span class="${r.votants.includes(x) ? 'ok' : ''}">${r.votants.includes(x) ? '✓ ' : ''}${esc(x)}</span>`).join('')}</div></div>`;
-  const qs = !n ? `<p class="vide">Personne n'a encore voté.</p>` : r.questions.map(q => `<div class="res"><h3>${esc(q.titre)}</h3>${q.sous ? `<p class="s">${esc(q.sous)}</p>` : ''}
-      ${q.options.map(o => `<div class="ligne-r${o.tete ? ' tete' : ''}"><div class="l"><span>${esc(o.nom)}${o.tete && o.voix ? '<span class="t">en tête</span>' : ''}</span><b>${o.voix}</b></div><div class="b"><i style="width:${Math.min(100, (o.voix / n) * 100)}%"></i></div></div>`).join('')}
-      ${q.egalite ? '<span class="egal">Égalité : Nany tranchera</span>' : ''}</div>`).join('');
+  const part = `<div class="participation"><div class="chiffre">${nd}<span> / ${t}</span></div><p class="sous">${nd > 1 ? 'ont choisi leur dessert' : 'a choisi son dessert'}. ${statut}</p>
+    <div class="qui">${r.noms.map(x => `<span class="${vd.includes(x) ? 'ok' : ''}">${vd.includes(x) ? '✓ ' : ''}${esc(x)}</span>`).join('')}</div></div>`;
+  const carteRes = (q, base) => `<div class="res"><h3>${esc(q.titre)}</h3>${q.sous ? `<p class="s">${esc(q.sous)}</p>` : ''}
+      ${q.options.map(o => `<div class="ligne-r${o.tete ? ' tete' : ''}"><div class="l"><span>${esc(o.nom)}${o.tete && o.voix ? '<span class="t">en tête</span>' : ''}</span><b>${o.voix}</b></div><div class="b"><i style="width:${base ? Math.min(100, (o.voix / base) * 100) : 0}%"></i></div></div>`).join('')}
+      ${q.egalite ? '<span class="egal">Égalité : le chef tranchera</span>' : ''}</div>`;
+  const qDessert = r.questions.find(q => q.id === 'dessert');
+  const autresQ = r.questions.filter(q => q.id !== 'dessert');
+  const m = r.menu;
+  const ligneMenu = (rub, mets, det) => `<div class="bloc"><div class="rub">${rub}</div><div class="mets">${mets}</div>${det ? `<div class="det">${det}</div>` : ''}</div>`;
+  const menu = !m || !n ? '' : `<div class="rubrique">${m.complet ? 'Le menu de la table, validé' : `Le menu en tête (${n} / ${t} ont voté)`}</div>
+    <div class="menu" style="animation:none;padding:30px 22px 26px">
+      ${ligneMenu('L\'entrée', 'Huîtres, saumon fumé', 'Foie gras : ' + esc(gagne(m.foie).toLowerCase()))}
+      ${ligneMenu('Le plat', esc(gagne(m.plat)), esc(gagne(m.garn)))}
+      ${ligneMenu('Les cocktails', esc(liste(m.cocktails)), 'avec ou sans alcool')}
+      ${ligneMenu('Le dessert', m.dessert ? esc(gagne(m.dessert)) : 'en cours de vote', 'fait maison par le chef')}</div>`;
+  const qs = (qDessert ? carteRes(qDessert, nd) : '') + menu +
+    (n ? `<div class="rubrique" style="margin-top:34px">Le vote du menu</div>` + autresQ.map(q => carteRes(q, n)).join('') : '');
   const det = n ? `<div class="detail"><div class="rubrique">Le choix de chacun</div>${r.detail.map(d => `<div class="pers"><h4>${esc(d.prenom)}</h4>
-      <p><b>Foie gras</b> ${esc(d.foie)}</p><p><b>Plat</b> ${esc(d.plat)} (${esc(d.garn)})</p><p><b>Cocktail</b> ${esc(d.cocktails)}</p><p><b>Dessert</b> ${esc(d.dessert)}</p>
+      <p><b>Dessert</b> ${d.dessert ? esc(d.dessert) : '<span style="color:var(--gris2)">pas encore choisi</span>'}</p>
+      <p><b>Foie gras</b> ${esc(d.foie)}</p><p><b>Plat</b> ${esc(d.plat)} (${esc(d.garn)})</p>
       ${d.remarques ? `<p><b>Remarque</b> ${esc(d.remarques)}</p>` : ''}</div>`).join('')}</div>` : '';
-  const retour = !r.clos ? `<div class="liens"><button type="button" class="lien" data-act="revoter">${etat.prenom ? 'Modifier mon vote' : 'Voter'}</button></div>` : '';
+  const retour = !r.clos ? `<div class="liens"><button type="button" class="lien" data-act="revoter">${etat.prenom ? 'Changer de dessert' : 'Choisir mon dessert'}</button></div>` : '';
   app.querySelector('.etape .wrap').innerHTML = titre('Les résultats', '') + part + qs + det + retour;
 }
 
 rendre();
 </script>
 <script>
-if (D.jeton) fetch(D.api + '?api=etat&t=' + encodeURIComponent(D.jeton)).then(r => r.json()).then(o => {
-  if (!o.ok) return;
-  D.votants = o.r.votants;
-  if (o.r.clos) { D.clos = true; if (etat.etape === 0) rendre(); }
-  if (etat.etape === 1) rendre();
-}).catch(() => {});
+function chargerEtat(essai) {
+  if (!D.jeton) { D.etatPret = true; return; }
+  fetch(D.api + '?api=etat&t=' + encodeURIComponent(D.jeton)).then(r => r.json()).then(o => {
+    if (!o.ok) throw new Error(o.erreur);
+    D.votants = o.r.votants; D.votantsDessert = o.r.votantsDessert || []; D.menu = o.r.menu; D.detail = o.r.detail || [];
+    if (o.r.clos) D.clos = true;
+    D.etatPret = true;
+    if (D.vue !== 'vote') return;
+    if (etat.etape <= 1) rendre();
+    else if (aDejaVote() && !['dessert', 'recap'].includes(idEtape())) aller('dessert');
+  }).catch(() => { if (essai < 2) setTimeout(() => chargerEtat(essai + 1), 1500); else { D.etatPret = true; if (etat.etape === 1) majBas(); } });
+}
+chargerEtat(1);
 </script>
 
 </body>
