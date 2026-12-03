@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Choisis ton menu de Noël : foie gras, plat, cocktail et dessert.">
+<meta property="og:title" content="Résultats du vote de Noël 2026">
+<meta property="og:description" content="Choisis ton menu : foie gras, plat, cocktail et dessert.">
+<meta property="og:image" content="https://nanysichere-pixel.github.io/carte-noel/img/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#100e0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100e0c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%23e2c991'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="../../img/ENTETE_PORTRAIT.jpg" media="(orientation: portrait)" fetchpriority="high">
+<title>Résultats du vote de Noël 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --nuit:#100e0c; --carte:#191613; --carte2:#1f1b17; --ligne:#2e2822; --ligne2:#463c31;
+  --or:#c2a16c; --or2:#e2c991; --or3:#f4e6c4; --creme:#f2ece2; --gris:#b8aea0; --gris2:#948a7c;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --doux:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--nuit)}
+body{font:16px/1.55 var(--sans);color:var(--creme);min-height:100vh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:radial-gradient(120% 45% at 50% 0%,#211a12 0%,rgba(16,14,12,0) 60%),var(--nuit);padding-bottom:120px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+img{display:block}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+
+.or-texte{background:linear-gradient(100deg,#b58c45 0%,#e9cf93 30%,#fff3d6 42%,#e2c588 50%,#b9914d 70%,#ecd59f 100%);background-size:250% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+
+.accueil{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#070605}
+.accueil > picture{position:absolute;inset:0}
+.accueil picture img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;
+  animation:allume 2.2s ease-out both,recule 9s cubic-bezier(.15,.6,.2,1) both}
+@media (orientation:portrait){.accueil picture img.port{object-position:50% 40%}}
+.accueil::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 50% 30%,rgba(16,14,12,0) 0%,rgba(16,14,12,.3) 55%,rgba(16,14,12,.9) 100%),
+  linear-gradient(180deg,rgba(16,14,12,.3) 0%,rgba(16,14,12,0) 25%,rgba(16,14,12,.62) 60%,var(--nuit) 95%)}
+canvas.poussiere{position:absolute;left:0;top:0;width:100%;height:100svh;z-index:1;pointer-events:none}
+.accueil .contenu{position:relative;z-index:2;width:100%;text-align:center;padding:0 24px calc(38px + env(safe-area-inset-bottom))}
+.kicker{font:600 11px/1.2 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--or)}
+.accueil h1{font:400 italic clamp(80px,23vw,124px)/.9 var(--serif);letter-spacing:-.02em;margin:14px 0 0;padding-bottom:.06em}
+.accueil p.intro{color:#ddd3c4;max-width:360px;margin:18px auto 0;font-size:16px;line-height:1.55}
+.duree{color:var(--gris);font-size:13px;margin-top:14px}
+
+.accueil .kicker{animation:paraît .9s .5s both}
+.accueil h1{animation:lève 1.1s .7s var(--doux) both,reflet 2.4s 1.5s ease-in-out both}
+.accueil .intro,.accueil .appel,.accueil .duree{animation:paraît .9s 1.3s both}
+
+
+.haut{position:sticky;top:0;z-index:5;background:rgba(16,14,12,.97);border-bottom:1px solid var(--ligne)}
+.haut .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:12px}
+.haut .marque{font:500 italic 22px/1 var(--serif);color:var(--or2)}
+.haut .info{font-size:13px;color:var(--gris)}
+.points{display:flex;gap:6px}
+.points i{width:6px;height:6px;border-radius:50%;background:var(--ligne2);transition:background-color .3s,width .3s var(--doux)}
+.points i.fait{background:var(--or)}
+.points i.ici{width:20px;border-radius:9px;background:var(--or2)}
+
+.etape{padding:34px 0 8px}
+.titre-etape{margin-bottom:26px}
+.titre-etape h2{font:400 clamp(42px,12vw,54px)/1 var(--serif);letter-spacing:-.01em}
+.titre-etape h2:focus{outline:none}
+.titre-etape .sous{color:var(--gris);margin-top:10px;font-size:16px;max-width:460px}
+.rubrique{display:flex;align-items:center;gap:14px;margin:32px 0 14px;font:500 italic 21px/1.2 var(--serif);color:var(--or2)}
+.rubrique::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ligne2),transparent)}
+
+
+.grille{display:grid;gap:16px}
+.choix{position:relative;display:block;width:100%;text-align:left;background:var(--carte);border:1px solid var(--ligne);border-radius:14px;overflow:hidden;
+  transition:border-color .15s,transform .1s ease}
+.choix:active{transform:scale(.99)}
+.choix .photo{position:relative;aspect-ratio:3/2;overflow:hidden;background:#15120f}
+.choix .photo img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.choix .photo img.vu{opacity:1}
+.choix .txt{padding:15px 18px 18px}
+.choix h3{font:500 27px/1.1 var(--serif)}
+.choix p{color:var(--gris);font-size:15px;margin-top:6px;line-height:1.5}
+.marque-choix{position:absolute;top:12px;right:12px;z-index:2;height:32px;min-width:32px;border-radius:999px;border:1.5px solid rgba(242,236,226,.85);
+  background:rgba(16,14,12,.5);display:flex;align-items:center;justify-content:center;gap:6px;
+  font:700 12px/1 var(--sans);color:#1d160b;transition:background-color .2s,border-color .2s}
+.multi .marque-choix{border-radius:9px}
+.marque-choix b{display:none}
+.choix[aria-pressed="true"]{border-color:var(--or)}
+.choix[aria-pressed="true"] .marque-choix{background:var(--or2);border-color:transparent;padding:0 12px 0 10px;border-radius:999px;animation:pose .32s var(--doux)}
+.choix[aria-pressed="true"] .marque-choix b{display:inline}
+.choix[aria-pressed="true"] .marque-choix::before{content:"";width:10px;height:5px;border-left:2px solid #1d160b;border-bottom:2px solid #1d160b;transform:translateY(-1px) rotate(-45deg)}
+.choix[aria-pressed="true"] h3{color:var(--or3)}
+.choix.texte .txt{padding:20px 70px 20px 20px}
+.choix.texte .marque-choix{top:50%;margin-top:-16px}
+.choix.texte h3{font-size:25px}
+
+
+.inclus{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;background:var(--carte);border:1px solid var(--ligne);border-radius:14px;overflow:hidden;padding-right:16px}
+.inclus img{width:104px;height:104px;object-fit:cover}
+.inclus h3{font:500 25px/1.05 var(--serif)}
+.inclus p{color:var(--gris);font-size:14px;margin-top:4px;line-height:1.45}
+
+
+.noms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nom{min-height:74px;border-radius:14px;border:1px solid var(--ligne);background:var(--carte);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  transition:background-color .2s,border-color .2s,color .2s}
+.nom span{font:500 italic 27px/1.05 var(--serif)}
+.nom small{font-size:12px;color:var(--gris)}
+.nom[aria-pressed="true"]{border-color:transparent;background:var(--or2);color:#1d160b}
+.nom[aria-pressed="true"] small{color:#4a3817}
+.avis{margin-top:18px;font-size:15px;color:var(--or2);background:rgba(194,161,108,.08);border:1px solid rgba(194,161,108,.25);border-radius:12px;padding:11px 14px}
+
+
+.menu{position:relative;background:radial-gradient(120% 80% at 50% 0%,#231c14,#141110 70%);border:1px solid var(--ligne2);border-radius:3px;padding:44px 24px 34px;text-align:center;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.95);animation:posée .6s var(--doux) both}
+.menu::before{content:"";position:absolute;inset:9px;border:1px solid rgba(194,161,108,.42);pointer-events:none}
+.menu .entete{font:400 italic 50px/1 var(--serif);margin-top:10px;padding-bottom:.05em;animation:reflet 2.2s .45s ease-in-out both}
+.menu .pour{color:var(--gris);font:italic 400 19px/1.2 var(--serif);margin-top:8px}
+.menu .bloc{margin-top:26px;position:relative;z-index:1}
+.menu .rub{font:italic 500 17px/1 var(--serif);color:var(--or)}
+.menu .mets{font:500 25px/1.22 var(--serif);margin-top:8px}
+.menu .det{color:var(--gris);font-size:15px;margin-top:4px}
+.menu .filet{width:46px;height:1px;background:var(--or);opacity:.6;margin:30px auto 0}
+.menu button.modif{color:var(--gris);font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 12px}
+label.champ{display:block;margin-top:30px;font:500 italic 21px/1.2 var(--serif);color:var(--or2)}
+label.champ span{font:14px var(--sans);color:var(--gris)}
+textarea{display:block;width:100%;margin-top:10px;min-height:96px;resize:vertical;background:var(--carte);border:1px solid var(--ligne2);border-radius:12px;color:var(--creme);font:16px/1.5 var(--sans);padding:13px 15px}
+textarea:focus{outline:none;border-color:var(--or)}
+.erreur{color:#f0a49a;text-align:center;margin-top:16px;font-size:15px}
+
+
+.merci{position:relative;min-height:100svh;text-align:center;padding-top:64px;overflow:hidden}
+.merci .wrap{position:relative;z-index:2}
+.merci .sceau{width:80px;height:80px;margin:0 auto;border-radius:50%;display:grid;place-items:center;color:#2a1f0d;
+  background:radial-gradient(circle at 35% 30%,#f6e3b0,#c39a52 55%,#8f6a2d);box-shadow:0 16px 44px -14px rgba(194,161,108,.7),inset 0 2px 0 rgba(255,255,255,.4);
+  animation:sceau .55s var(--doux) both}
+.merci .sceau path{stroke-dasharray:1;stroke-dashoffset:1;animation:trace .4s .45s ease-out forwards}
+.merci h2{font:400 italic clamp(52px,15vw,72px)/1 var(--serif);margin-top:24px}
+.merci h2 span{color:var(--or2)}
+.merci p{color:var(--gris);margin:14px auto 0;max-width:380px}
+.compteur{margin:34px auto 0;max-width:340px}
+.compteur .chiffre{font:400 58px/1 var(--serif)}
+.compteur .chiffre span{font-size:28px;color:var(--gris)}
+.barre-p{height:4px;border-radius:9px;background:var(--ligne);margin-top:14px;overflow:hidden}
+.barre-p i{display:block;height:100%;width:100%;border-radius:9px;background:var(--or);transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--doux)}
+.suivis{display:grid;gap:10px;text-align:left}
+.suivi{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:15px 17px}
+.suivi .rub{font:italic 500 17px/1 var(--serif);color:var(--or)}
+.suivi .mets{font:500 23px/1.15 var(--serif);margin-top:6px}
+.suivi .etat{display:inline-block;margin-top:9px;font-size:13px;font-weight:600;color:var(--gris);border:1px solid var(--ligne2);border-radius:999px;padding:4px 11px}
+.suivi .etat.tete{color:#1d160b;background:var(--or2);border-color:transparent}
+.suivi .avec{color:var(--gris);font-size:14px;margin-top:8px}
+.merci .rubrique,.merci .pers{text-align:left}
+.liens{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:36px}
+.lien{border:1px solid var(--ligne2);border-radius:999px;min-height:50px;padding:0 24px;font-weight:600;font-size:15px}
+.lien.discret{border:0;color:var(--gris);font-weight:500}
+
+
+.bas[hidden]{display:none!important}
+.bas{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(16,14,12,.96);border-top:1px solid var(--ligne);display:flex;justify-content:center;gap:10px}
+.btn{min-height:54px;border-radius:999px;padding:0 24px;font-weight:700;font-size:16px;transition:background-color .2s,color .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.go{flex:1;max-width:460px;background:linear-gradient(180deg,#ecd296 0%,#c9a05a 60%,#b48a44 100%);color:#1d160b;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.go:disabled{background:#221d18;color:#8f8476;box-shadow:inset 0 0 0 1px var(--ligne2);cursor:default}
+.btn.retour{background:var(--carte);border:1px solid var(--ligne2);width:54px;padding:0;font-size:24px;line-height:1}
+
+
+.participation{margin-bottom:28px}
+.participation .chiffre{font:400 52px/1 var(--serif)}
+.participation .chiffre span{font-size:24px;color:var(--gris)}
+.qui{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.qui span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--ligne2);color:var(--gris2)}
+.qui span.ok{border-color:rgba(194,161,108,.55);color:var(--or2)}
+.res{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:22px 20px;margin-bottom:14px}
+.res h3{font:500 27px/1.08 var(--serif)}
+.res .s{color:var(--gris);font-size:14px;margin-top:5px}
+.ligne-r{margin-top:14px}
+.ligne-r .l{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.ligne-r .l b{font-weight:600;color:var(--gris)}
+.ligne-r .b{height:6px;border-radius:9px;background:#221d18;margin-top:7px;overflow:hidden}
+.ligne-r .b i{display:block;height:100%;border-radius:9px;background:#5a4b3a}
+.ligne-r.tete .l{color:var(--or3);font-weight:600}
+.ligne-r.tete .l b{color:var(--or2)}
+.ligne-r.tete .b i{background:var(--or)}
+.ligne-r .t{font-size:12px;color:var(--or);margin-left:8px;font-weight:600}
+.egal{display:inline-block;margin-top:14px;font-size:13px;color:#f0c58a;border:1px solid rgba(240,197,138,.4);border-radius:999px;padding:5px 11px}
+.detail{margin-top:30px}
+.pers{border-top:1px solid var(--ligne);padding:16px 2px}
+.pers h4{font:500 italic 25px/1.1 var(--serif);color:var(--or2)}
+.pers p{font-size:15px;color:var(--gris);margin-top:4px}
+.pers p b{color:var(--creme);font-weight:600}
+.vide{color:var(--gris);padding:26px 0}
+
+@keyframes allume{from{opacity:0}to{opacity:1}}
+@keyframes recule{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+@keyframes lève{from{opacity:0;transform:translateY(.35em);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(-20% -5% -20% -5%)}}
+@keyframes paraît{from{opacity:0}to{opacity:1}}
+@keyframes reflet{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes pose{from{transform:scale(.6)}to{transform:none}}
+@keyframes posée{from{opacity:0;transform:translateY(16px) rotate(-1deg) scale(.985)}to{opacity:1;transform:none}}
+@keyframes sceau{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes trace{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.merci .sceau path{stroke-dashoffset:0}}
+@media (min-width:720px){.grille.deux{grid-template-columns:1fr 1fr}.noms{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="bas" id="bas" hidden></div>
+
+<script>
+window.google = { script: { get run() {
+  let ok = () => {}, ko = () => {};
+  const api = D.api;
+  const appel = (url, corps) => fetch(url, corps ? { method: 'POST', body: corps } : {})
+    .then(r => r.json())
+    .then(o => o.ok ? ok(o.r) : ko(new Error(o.erreur)))
+    .catch(() => ko(new Error('La connexion n\'est pas passée. Vérifie ta connexion, puis réessaie.')));
+  const p = {
+    withSuccessHandler(f) { ok = f; return p; },
+    withFailureHandler(f) { ko = f; return p; },
+    enregistrerVote(v) { appel(api, JSON.stringify(v)); },
+    resultats(t) { appel(api + '?api=resultats&t=' + encodeURIComponent(t)); }
+  };
+  return p;
+} } };
+</script>
+<script>
+const D = (() => {
+  const S = {"carte": {"entrees": [{"code": "E1", "nom": "Huîtres", "desc": "Mignonnette à l'échalote et au vinaigre de vin rouge, pain de seigle, beurre demi-sel"}, {"code": "E2", "nom": "Saumon fumé", "desc": "Crème ciboulette, citron vert, pointe de wasabi"}], "foie": [{"code": "FG1", "nom": "Le classique", "desc": "Foie gras mi-cuit au Sauternes, chutney d'abricots secs, amandes torréfiées et vanille, brioche toastée"}, {"code": "FG2", "nom": "L'épicé", "desc": "Foie gras mi-cuit au poivre de Timut (notes de pamplemousse), chutney mangue et passion, brioche toastée"}], "familles": [{"code": "viande", "titre": "Les viandes", "court": "Viande", "garniture": "avec la viande"}, {"code": "sj", "titre": "Les Saint-Jacques", "court": "Saint-Jacques", "garniture": "avec les Saint-Jacques"}, {"code": "poisson", "titre": "Les poissons", "court": "Poisson", "garniture": "avec le poisson"}], "plats": [{"code": "V1", "famille": "viande", "nom": "Chapon en deux cuissons", "desc": "Suprême rôti, cuisse en ballotine aux marrons et foie gras, jus au vin jaune"}, {"code": "V3", "famille": "viande", "nom": "Canette laquée", "desc": "Rôtie et laquée au miel d'épices, jus à l'orange sanguine"}, {"code": "V5", "famille": "viande", "nom": "Filet de bœuf", "desc": "Rôti, jus corsé au genièvre, os à moelle gratiné"}, {"code": "SJ1", "famille": "sj", "nom": "Saint-Jacques à la vanille", "desc": "Noix snackées, beurre noisette à la vanille Bourbon"}, {"code": "SJ3", "famille": "sj", "nom": "Saint-Jacques et caviar", "desc": "Juste nacrées, beurre blanc au citron, caviar d'Aquitaine"}, {"code": "PO1", "famille": "poisson", "nom": "Bar de ligne", "desc": "En épais filet, beurre blanc à l'orange sanguine"}, {"code": "PO4", "famille": "poisson", "nom": "Barbue rôtie", "desc": "Jus de volaille au lard"}, {"code": "PO5", "famille": "poisson", "nom": "Cabillaud demi-sel", "desc": "Émulsion au raifort"}], "garnitures": {"viande": [{"code": "GV1", "nom": "Pommes Anna", "desc": "Mille-feuille de pommes de terre au beurre"}, {"code": "GV2", "nom": "Mousseline de vitelotte", "desc": "Pomme de terre violette au beurre noisette"}, {"code": "GV4", "nom": "Courge rôtie", "desc": "Au miel et au romarin"}, {"code": "GV6", "nom": "Gratin dauphinois", "desc": "Crème, ail, pommes de terre fondantes"}], "sj": [{"code": "GS1", "nom": "Mousseline de panais", "desc": "À la vanille"}, {"code": "GS2", "nom": "Fondue de poireaux", "desc": "Au beurre"}, {"code": "GS3", "nom": "Chou-fleur en textures", "desc": "Mousseline, fleurettes rôties, copeaux"}, {"code": "GS4", "nom": "Butternut", "desc": "En mousseline et rôti, noisettes torréfiées"}, {"code": "GS5", "nom": "Risotto", "desc": "Au parmesan affiné"}], "poisson": [{"code": "GP1", "nom": "Ratte écrasée", "desc": "À l'huile d'olive et à la ciboulette"}, {"code": "GP4", "nom": "Lentilles beluga", "desc": "Au lard"}, {"code": "GP5", "nom": "Carottes glacées", "desc": "À l'orange et au cumin"}]}, "cocktails": [{"code": "C3", "nom": "Royal cranberry", "desc": "Pétillant, cranberry et orange sanguine"}, {"code": "C4", "nom": "Gin tonic d'hiver", "desc": "Pamplemousse, genièvre et thym"}, {"code": "C5", "nom": "Pétillant pomme", "desc": "Cidre brut, pomme et clou de girofle"}, {"code": "C6", "nom": "Sangria blanche de Noël", "desc": "Vin blanc, clémentine, pomme, canneberges, cannelle et badiane"}], "desserts": [{"code": "D1", "nom": "Bûche Picard", "desc": "Collection de Noël"}, {"code": "D2", "nom": "Pâtissier de Niort", "desc": "Bûche ou entremets sur commande"}, {"code": "D3", "nom": "Entremets individuels", "desc": "Chez un grossiste pour professionnels"}, {"code": "D4", "nom": "Bûche de grande maison", "desc": "Type Lenôtre"}, {"code": "D5", "nom": "Entremets acheté, finition maison", "desc": "Décor et dressage faits par le chef"}, {"code": "D6", "nom": "Bûche de grande surface", "desc": "Gamme premium"}]}, "images": {"C3": "../../img/C3.jpg", "C3_1200": "../../img/C3_1200.jpg", "C4": "../../img/C4.jpg", "C4_1200": "../../img/C4_1200.jpg", "C5": "../../img/C5.jpg", "C5_1200": "../../img/C5_1200.jpg", "C6": "../../img/C6.jpg", "C6_1200": "../../img/C6_1200.jpg", "DESSERT": "../../img/DESSERT.jpg", "DESSERT_1200": "../../img/DESSERT_1200.jpg", "E1": "../../img/E1.jpg", "E1_1200": "../../img/E1_1200.jpg", "E2": "../../img/E2.jpg", "E2_1200": "../../img/E2_1200.jpg", "ENTETE": "../../img/ENTETE.jpg", "FG1": "../../img/FG1.jpg", "FG1_1200": "../../img/FG1_1200.jpg", "FG2": "../../img/FG2.jpg", "FG2_1200": "../../img/FG2_1200.jpg", "GP1": "../../img/GP1.jpg", "GP1_1200": "../../img/GP1_1200.jpg", "GP4": "../../img/GP4.jpg", "GP4_1200": "../../img/GP4_1200.jpg", "GP5": "../../img/GP5.jpg", "GP5_1200": "../../img/GP5_1200.jpg", "GS1": "../../img/GS1.jpg", "GS1_1200": "../../img/GS1_1200.jpg", "GS2": "../../img/GS2.jpg", "GS2_1200": "../../img/GS2_1200.jpg", "GS3": "../../img/GS3.jpg", "GS3_1200": "../../img/GS3_1200.jpg", "GS4": "../../img/GS4.jpg", "GS4_1200": "../../img/GS4_1200.jpg", "GS5": "../../img/GS5.jpg", "GS5_1200": "../../img/GS5_1200.jpg", "GV1": "../../img/GV1.jpg", "GV1_1200": "../../img/GV1_1200.jpg", "GV2": "../../img/GV2.jpg", "GV2_1200": "../../img/GV2_1200.jpg", "GV4": "../../img/GV4.jpg", "GV4_1200": "../../img/GV4_1200.jpg", "GV6": "../../img/GV6.jpg", "GV6_1200": "../../img/GV6_1200.jpg", "PO1": "../../img/PO1.jpg", "PO1_1200": "../../img/PO1_1200.jpg", "PO4": "../../img/PO4.jpg", "PO4_1200": "../../img/PO4_1200.jpg", "PO5": "../../img/PO5.jpg", "PO5_1200": "../../img/PO5_1200.jpg", "SJ1": "../../img/SJ1.jpg", "SJ1_1200": "../../img/SJ1_1200.jpg", "SJ3": "../../img/SJ3.jpg", "SJ3_1200": "../../img/SJ3_1200.jpg", "V1": "../../img/V1.jpg", "V1_1200": "../../img/V1_1200.jpg", "V3": "../../img/V3.jpg", "V3_1200": "../../img/V3_1200.jpg", "V5": "../../img/V5.jpg", "V5_1200": "../../img/V5_1200.jpg", "ENTETE_PORTRAIT": "../../img/ENTETE_PORTRAIT.jpg", "E1_312": "../../img/E1_312.jpg", "E2_312": "../../img/E2_312.jpg"}, "tables": {"k7Rm2q": ["Nanou", "Cédric", "Axou", "Zak", "Margot", "Nany"], "Zp4tW9": ["Sandrine", "Stéphane", "Kevin", "O'Neill", "Lauryne", "Margot", "Nany"]}, "api": "https://script.google.com/macros/s/AKfycbz-8HgeyFjYoKg6OSjmKi86JOH2BT3XiTpbRnozBhDN6IiJu1fVNLUSl6cGyDVavz3r/exec"}, q = new URLSearchParams(location.search), t = q.get('t') || "k7Rm2q", noms = S.tables[t];
+  return { vue: noms ? (q.get('vue') === 'resultats' || true ? 'resultats' : 'vote') : 'sans_lien', jeton: noms ? t : '', noms: noms || [],
+    votants: [], carte: S.carte, images: S.images, clos: false, fin: '', api: S.api };
+})();
+const C = D.carte;
+const etat = { etape: 0, prenom: null, foie: null, plat: null, garn: [], cocktails: [], dessert: null, remarques: '' };
+const app = document.getElementById('app');
+const bas = document.getElementById('bas');
+let envoiEnCours = false, menuDejaVu = false, dernierRes = null;
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const chercher = (liste, code) => (liste || []).find(o => o.code === code) || null;
+const platChoisi = () => chercher(C.plats, etat.plat);
+const famPlat = () => { const p = platChoisi(); return p ? p.famille : null; };
+function photo(code, extra, vignette) {
+  const u = D.images[code];
+  if (!u) return '';
+  const f = x => /^https:\/\/lh3\./.test(x) ? x + '=s0' : x;
+  const panne = `onerror="const c=this.closest('.choix');if(c)c.classList.add('texte');(this.closest('.photo')||this).remove()"`;
+  if (code === 'ENTETE') {
+    const port = D.images.ENTETE_PORTRAIT;
+    return `<picture>${port ? `<source media="(orientation: portrait)" srcset="${f(port)}">` : ''}<img class="${port ? 'port' : ''}" src="${f(u)}" alt="" ${extra || ''}></picture>`;
+  }
+  if (vignette) {
+    const v = D.images[code + '_312'];
+    return `<img src="${v ? v : /^https:\/\/lh3\./.test(u) ? u + '=w312-l95' : u}" alt="" decoding="async" ${extra || ''} ${panne}>`;
+  }
+  const t = D.images[code + '_1200'];
+  const jeu = t ? ` srcset="${f(t)} 1200w, ${f(u)} 1536w" sizes="(max-width: 680px) calc(100vw - 40px), 600px"` : '';
+  return `<img src="${f(t || u)}"${jeu} alt="" decoding="async" ${extra || ''} onload="this.classList.add('vu')" ${panne}>`;
+}
+const ETAPES = [
+  { id: 'accueil', ok: () => true },
+  { id: 'prenom', ok: () => !!etat.prenom, aide: 'Choisis ton prénom' },
+  { id: 'entree', ok: () => !!etat.foie, aide: 'Choisis ton foie gras' },
+  { id: 'plat', ok: () => !!etat.plat, aide: 'Choisis ton plat' },
+  { id: 'garniture', ok: () => etat.garn.length > 0, aide: 'Choisis au moins un accompagnement' },
+  { id: 'cocktail', ok: () => etat.cocktails.length > 0, aide: 'Choisis au moins un cocktail' },
+  { id: 'dessert', ok: () => !!etat.dessert, aide: 'Choisis ton dessert' },
+  { id: 'recap', ok: () => true }
+];
+
+function carte(o, choisi, act, multi, k) {
+  const p = photo(o.code, k < 2 ? 'fetchpriority="high"' : 'loading="lazy"');
+  return `<button type="button" class="choix${multi ? ' multi' : ''}${p ? '' : ' texte'}" aria-pressed="${choisi}" data-act="${act}" data-code="${o.code}">
+    ${p ? `<div class="photo">${p}</div>` : ''}
+    <span class="marque-choix" aria-hidden="true"><b>Choisi</b></span>
+    <div class="txt"><h3>${esc(o.nom)}</h3>${o.desc ? `<p>${esc(o.desc)}</p>` : ''}</div>
+  </button>`;
+}
+
+const titre = (h2, sous) => `<div class="titre-etape"><h2 tabindex="-1">${h2}</h2>${sous ? `<p class="sous">${sous}</p>` : ''}</div>`;
+
+function vueEtape() {
+  const e = ETAPES[etat.etape].id;
+  if (e === 'prenom') {
+    const deja = etat.prenom && D.votants.includes(etat.prenom);
+    return titre('Qui vote ?', 'Touche ton prénom.') +
+      `<div class="noms">${D.noms.map(n => `<button type="button" class="nom" aria-pressed="${etat.prenom === n}" data-act="prenom" data-code="${esc(n)}"><span>${esc(n)}</span>${D.votants.includes(n) ? '<small>a déjà voté</small>' : ''}</button>`).join('')}</div>` +
+      (deja ? `<p class="avis">Tu as déjà voté : ton nouveau choix remplacera l'ancien.</p>` : '');
+  }
+  if (e === 'entree') return titre('L\'entrée', 'Huîtres et saumon fumé pour tout le monde. À toi de choisir le foie gras.') +
+    `<div class="grille">${C.entrees.map(o => `<div class="inclus">${photo(o.code, 'loading="lazy"', true)}<div><h3>${esc(o.nom)}</h3><p>${esc(o.desc)}</p></div></div>`).join('')}</div>
+     <div class="rubrique">Ton foie gras</div><div class="grille deux">${C.foie.map((o, k) => carte(o, etat.foie === o.code, 'foie', false, k)).join('')}</div>`;
+  if (e === 'plat') return titre('Le plat', 'Une viande, des Saint-Jacques ou un poisson. Un seul choix.') +
+    C.familles.map((fa, j) => `<div class="rubrique">${esc(fa.titre)}</div><div class="grille">${C.plats.filter(p => p.famille === fa.code).map((o, k) => carte(o, etat.plat === o.code, 'plat', false, j ? 9 : k)).join('')}</div>`).join('');
+  if (e === 'garniture') return titre('L\'accompagnement', `Pour aller avec : ${esc(platChoisi().nom)}. Plusieurs choix possibles.`) +
+    `<div class="grille">${C.garnitures[famPlat()].map((o, k) => carte(o, etat.garn.includes(o.code), 'garn', true, k)).join('')}</div>`;
+  if (e === 'cocktail') return titre('Le cocktail', 'Plusieurs choix possibles. Chacun existe aussi sans alcool.') +
+    `<div class="grille deux">${C.cocktails.map((o, k) => carte(o, etat.cocktails.includes(o.code), 'cocktail', true, k)).join('')}</div>`;
+  if (e === 'dessert') return titre('Le dessert', 'Il sera acheté ou commandé : choisis la formule qui te tente.') +
+    (D.images.DESSERT ? `<div class="choix" style="pointer-events:none;margin-bottom:16px"><div class="photo">${photo('DESSERT', 'fetchpriority="high"')}</div></div>` : '') +
+    `<div class="grille">${C.desserts.map(o => carte(o, etat.dessert === o.code, 'dessert', false, 9)).join('')}</div>`;
+  if (e === 'recap') {
+    const p = platChoisi();
+    const g = etat.garn.map(c => chercher(C.garnitures[p.famille], c).nom).join(', ');
+    const ck = etat.cocktails.map(c => chercher(C.cocktails, c).nom).join(', ');
+    const modif = (et, quoi) => `<button type="button" class="modif" data-act="aller" data-code="${et}">modifier ${quoi}</button>`;
+    const bloc = (rub, mets, det, liens) => `<div class="bloc"><div class="rub">${rub}</div><div class="mets">${mets}</div>${det ? `<div class="det">${det}</div>` : ''}<div>${liens}</div></div>`;
+    const anime = !menuDejaVu; menuDejaVu = true;
+    return titre('Ton menu', 'Relis, puis valide.') +
+      `<div class="menu"${anime ? '' : ' style="animation:none"'}><div class="kicker">Noël 2026</div><div class="entete or-texte"${anime ? '' : ' style="animation:none;background-position:0 0"'}>Menu</div><div class="pour">pour ${esc(etat.prenom)}</div>
+        ${bloc('L\'entrée', 'Huîtres, saumon fumé', 'Foie gras : ' + esc(chercher(C.foie, etat.foie).nom.toLowerCase()), modif(2, 'le foie gras'))}
+        ${bloc('Le plat', esc(p.nom), esc(g), modif(3, 'le plat') + modif(4, 'l\'accompagnement'))}
+        ${bloc('Le cocktail', esc(ck), '', modif(5, 'le cocktail'))}
+        ${bloc('Le dessert', esc(chercher(C.desserts, etat.dessert).nom), '', modif(6, 'le dessert'))}
+        <div class="filet"></div></div>
+       <label class="champ" for="rq">Allergies ou remarques <span>(facultatif, visible par ta table)</span></label>
+       <textarea id="rq" maxlength="500" placeholder="Une allergie, un régime, un mot pour le chef…">${esc(etat.remarques)}</textarea>
+       <p class="erreur" id="err" role="alert" hidden></p>`;
+  }
+}
+
+function vueAccueil(message, bouton) {
+  app.innerHTML = `<section class="accueil">${photo('ENTETE', 'fetchpriority="high"')}<canvas class="poussiere"></canvas>
+    <div class="contenu"><div class="kicker">Noël 2026</div><h1 class="or-texte">La Carte</h1>
+    <p class="intro">${message}</p>
+    ${bouton ? `<div class="appel" style="max-width:460px;margin:26px auto 0"><button type="button" class="btn go" style="width:100%" data-act="suivant">${bouton}</button></div><div class="duree">Cinq choix, deux minutes.</div>` : ''}</div></section>`;
+  poussiere(app.querySelector('canvas'), false);
+  bas.hidden = true;
+}
+
+function rendre() {
+  if (D.vue === 'sans_lien') return vueAccueil('Pour voter, ouvre le lien reçu sur WhatsApp.', '');
+  if (D.vue === 'resultats') return chargerResultats();
+  if (D.clos) return vueAccueil('Le vote est clos. Merci à tous !', '');
+  if (etat.etape === 0) return vueAccueil('Choisis ce qui te fait envie pour le repas de Noël. On servira les plats qui ont le plus de voix.', 'Choisir mon menu');
+  const n = etat.etape;
+  const points = ETAPES.slice(1).map((_, k) => `<i class="${k + 1 < n ? 'fait' : k + 1 === n ? 'ici' : ''}"></i>`).join('');
+  app.innerHTML = `<div class="haut"><div class="wrap"><span class="marque">La Carte</span><span class="points" role="img" aria-label="Étape ${n} sur ${ETAPES.length - 1}">${points}</span></div></div>
+    <section class="etape"><div class="wrap">${vueEtape()}</div></section>`;
+  majBas();
+}
+
+function majBas() {
+  const i = etat.etape, et = ETAPES[i];
+  bas.hidden = false;
+  const recul = `<button type="button" class="btn retour" data-act="retour" aria-label="Retour">‹</button>`;
+  const libelle = et.id === 'recap' ? 'Valider mon vote' : (et.ok() ? 'Continuer' : et.aide);
+  bas.innerHTML = recul + `<button type="button" class="btn go" data-act="suivant" ${et.ok() ? '' : 'disabled'}>${libelle}</button>`;
+}
+
+function aller(i) {
+  etat.etape = i; rendre(); window.scrollTo(0, 0);
+  const h = app.querySelector('.titre-etape h2'); if (h) h.focus({ preventScroll: true });
+}
+function basculer(liste, code) { const k = liste.indexOf(code); k >= 0 ? liste.splice(k, 1) : liste.push(code); }
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]');
+  if (!b || envoiEnCours) return;   // pendant l'envoi, rien ne bouge : la confirmation décrit exactement le vote envoyé
+  const act = b.dataset.act, code = b.dataset.code;
+  if (act === 'prenom') { etat.prenom = code; rendre(); return; }
+  if (act === 'foie') etat.foie = code;
+  else if (act === 'plat') { const avant = famPlat(); etat.plat = code; if (famPlat() !== avant) etat.garn = []; }
+  else if (act === 'garn') basculer(etat.garn, code);
+  else if (act === 'cocktail') basculer(etat.cocktails, code);
+  else if (act === 'dessert') etat.dessert = code;
+  else if (act === 'retour') { garderRemarques(); return aller(etat.etape - 1); }
+  else if (act === 'aller') { garderRemarques(); return aller(+code); }
+  else if (act === 'suivant') { return ETAPES[etat.etape].id === 'recap' ? envoyer() : aller(etat.etape + 1); }
+  else if (act === 'resultats') { D.vue = 'resultats'; return rendre(); }
+  else if (act === 'revoter') { D.vue = 'vote'; return aller(etat.prenom ? 2 : 1); }
+  document.querySelectorAll(`[data-act="${act}"]`).forEach(x => {
+    const c = x.dataset.code;
+    const on = act === 'garn' ? etat.garn.includes(c) : act === 'cocktail' ? etat.cocktails.includes(c) : etat[act] === c;
+    x.setAttribute('aria-pressed', on);
+  });
+  majBas();
+});
+
+function garderRemarques() { const t = document.getElementById('rq'); if (t) etat.remarques = t.value; }
+
+function envoyer() {
+  garderRemarques();
+  envoiEnCours = true;
+  const go = bas.querySelector('.go');
+  go.disabled = true; go.textContent = 'Envoi en cours…';
+  const err = document.getElementById('err'); err.hidden = true;
+  google.script.run
+    .withSuccessHandler(r => { envoiEnCours = false; vueMerci(r); })
+    .withFailureHandler(e => { envoiEnCours = false; err.textContent = (e && e.message) || 'L\'envoi n\'est pas passé. Vérifie ta connexion, puis touche à nouveau « Valider mon vote ».'; err.hidden = false; go.disabled = false; go.textContent = 'Valider mon vote'; })
+    .enregistrerVote({ jeton: D.jeton, prenom: etat.prenom, foie: etat.foie, plat: etat.plat, garn: etat.garn, cocktails: etat.cocktails, dessert: etat.dessert, remarques: etat.remarques });
+}
+const liste = t => t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1];
+function suiviChoix(res) {
+  const moi = etat.prenom, autres = res.detail.filter(d => d.prenom !== moi);
+  const q = id => res.questions.find(x => x.id === id);
+  const ligne = (rub, qid, code, cle) => {
+    const qu = q(qid); if (!qu) return '';
+    const o = qu.options.find(x => x.code === code); if (!o) return '';
+    const tetes = qu.options.filter(x => x.tete);
+    const etatTxt = o.tete
+      ? (qu.egalite ? `À égalité en tête, ${o.voix} voix` : `En tête avec ${o.voix} voix`)
+      : `${o.voix} voix. En tête : ${esc(liste(tetes.map(x => x.nom)))} (${qu.max})`;
+    const memes = autres.filter(d => { const c = d.codes[cle]; return Array.isArray(c) ? c.includes(code) : c === code; }).map(d => d.prenom);
+    const avec = memes.length ? `Aussi choisi par ${esc(liste(memes))}` : `Personne d'autre ne l'a choisi pour l'instant`;
+    return `<div class="suivi"><div class="rub">${rub}</div><div class="mets">${esc(o.nom)}</div>
+      <div class="etat${o.tete ? ' tete' : ''}">${etatTxt}</div><div class="avec">${avec}</div></div>`;
+  };
+  const fam = famPlat();
+  return ligne('Le foie gras', 'foie', etat.foie, 'foie') +
+    ligne('Le plat', 'plat', etat.plat, 'plat') +
+    etat.garn.map(c => ligne('L\'accompagnement', 'garn_' + fam, c, 'garn')).join('') +
+    etat.cocktails.map(c => ligne('Le cocktail', 'cocktail', c, 'cocktails')).join('') +
+    ligne('Le dessert', 'dessert', etat.dessert, 'dessert');
+}
+
+function choixDesAutres(res) {
+  const autres = res.detail.filter(d => d.prenom !== etat.prenom);
+  if (!autres.length) return `<p class="vide">Tu es le premier à voter. Rouvre ce lien plus tard : tu verras ici les choix des autres.</p>`;
+  return autres.map(d => `<div class="pers"><h4>${esc(d.prenom)}</h4>
+    <p><b>Foie gras</b> ${esc(d.foie)}</p><p><b>Plat</b> ${esc(d.plat)} <span style="color:var(--gris2)">(${esc(d.garn)})</span></p>
+    <p><b>Cocktail</b> ${esc(d.cocktails)}</p><p><b>Dessert</b> ${esc(d.dessert)}</p></div>`).join('');
+}
+
+const SCEAU = `<div class="sceau"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M12 25 L21 34 L37 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+
+function vueMerci(r) {
+  if (!D.votants.includes(etat.prenom)) D.votants.push(etat.prenom);
+  dernierRes = r.res || null;
+  bas.hidden = true;
+  const manquent = r.res ? r.res.noms.filter(x => !r.res.votants.includes(x)) : [];
+  app.innerHTML = `<section class="merci"><canvas class="poussiere"></canvas><div class="wrap">
+    ${SCEAU}<h2>Merci, <span>${esc(etat.prenom)}</span>.</h2>
+    <p role="status">${r.remplace ? 'Ton vote a bien été modifié.' : 'Ton menu est enregistré.'}</p>
+    <div class="compteur"><div class="chiffre">${r.nbVotants}<span> / ${r.total}</span></div><p>${r.nbVotants > 1 ? 'convives ont voté' : 'convive a voté'}${manquent.length ? `. On attend encore ${esc(liste(manquent))}.` : '. Tout le monde a voté !'}</p>
+      <div class="barre-p"><i></i></div></div>
+    ${r.res ? `<div class="rubrique" style="margin-top:44px">Où en sont tes choix</div><div class="suivis">${suiviChoix(r.res)}</div>
+      <div class="rubrique" style="margin-top:38px">Ce que les autres ont choisi</div><div style="text-align:left">${choixDesAutres(r.res)}</div>` : ''}
+    <div class="liens"><button type="button" class="lien" data-act="resultats">Voir tous les résultats</button>
+      <button type="button" class="lien discret" data-act="revoter">Modifier mon vote</button></div>
+  </div></section>`;
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => setTimeout(() => { const i = app.querySelector('.barre-p i'); if (i) i.style.transform = `scaleX(${r.nbVotants / r.total})`; }, 500));
+  poussiere(app.querySelector('canvas'), true);
+}
+function poussiere(cv, eclat) {
+  if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+  let W, H;
+  const taille = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  taille(); addEventListener('resize', taille);
+  const halo = document.createElement('canvas'); halo.width = halo.height = 32;
+  const hc = halo.getContext('2d'), g = hc.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(.18, 'rgba(236,210,150,.95)'); g.addColorStop(.45, 'rgba(236,210,150,.25)'); g.addColorStop(1, 'rgba(236,210,150,0)');
+  hc.fillStyle = g; hc.fillRect(0, 0, 32, 32);
+  const N = eclat ? 70 : 36;
+  const pts = Array.from({ length: N }, () => eclat
+    ? { x: W / 2, y: 104, vx: (Math.random() - .5) * 7, vy: -Math.random() * 6 - 1.5, r: Math.random() * 1.8 + .7, a: 1, t: Math.random() * 6 }
+    : { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .15, vy: -Math.random() * .35 - .08, r: Math.random() * 1.6 + .4, a: Math.random() * .7 + .2, t: Math.random() * 6 });
+  const fin = () => { removeEventListener('resize', taille); ctx.clearRect(0, 0, W, H); };
+  (function boucle() {
+    if (!cv.isConnected) return fin();
+    if (document.hidden) return document.addEventListener('visibilitychange', boucle, { once: true });
+    ctx.clearRect(0, 0, W, H);
+    let vivantes = 0;
+    for (const p of pts) {
+      p.t += .03; p.x += p.vx; p.y += p.vy;
+      if (eclat) { p.vy += .1; p.vx *= .99; p.a *= .975; }
+      else if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      if (p.a < .02 || p.y > H + 20) continue;
+      vivantes++;
+      const d = p.r * 7; ctx.globalAlpha = Math.max(0, Math.min(1, p.a * (.6 + .4 * Math.sin(p.t)))); ctx.drawImage(halo, p.x - d / 2, p.y - d / 2, d, d);
+    }
+    ctx.globalAlpha = 1;
+    if (eclat && !vivantes) return fin();
+    requestAnimationFrame(boucle);
+  })();
+}
+function chargerResultats() {
+  bas.hidden = true;
+  window.scrollTo(0, 0);
+  app.innerHTML = `<div class="haut"><div class="wrap"><span class="marque">La Carte</span><span class="info">Résultats</span></div></div>
+    <section class="etape"><div class="wrap">${titre('Les résultats', '')}<p class="vide">Chargement…</p></div></section>`;
+  if (dernierRes) return afficherResultats(dernierRes);
+  google.script.run.withSuccessHandler(afficherResultats)
+    .withFailureHandler(e => { app.querySelector('.vide').textContent = (e && e.message) || 'Les résultats ne se sont pas chargés. Vérifie ta connexion, puis rouvre le lien.'; })
+    .resultats(D.jeton);
+}
+
+function afficherResultats(r) {
+  const n = r.votants.length, t = r.noms.length;
+  const statut = r.clos ? 'Vote clos : résultats définitifs.' : 'Résultats provisoires : ils évoluent à chaque vote.';
+  const part = `<div class="participation"><div class="chiffre">${n}<span> / ${t}</span></div><p class="sous">${n > 1 ? 'ont voté' : 'a voté'}. ${statut}</p>
+    <div class="qui">${r.noms.map(x => `<span class="${r.votants.includes(x) ? 'ok' : ''}">${r.votants.includes(x) ? '✓ ' : ''}${esc(x)}</span>`).join('')}</div></div>`;
+  const qs = !n ? `<p class="vide">Personne n'a encore voté.</p>` : r.questions.map(q => `<div class="res"><h3>${esc(q.titre)}</h3>${q.sous ? `<p class="s">${esc(q.sous)}</p>` : ''}
+      ${q.options.map(o => `<div class="ligne-r${o.tete ? ' tete' : ''}"><div class="l"><span>${esc(o.nom)}${o.tete && o.voix ? '<span class="t">en tête</span>' : ''}</span><b>${o.voix}</b></div><div class="b"><i style="width:${Math.min(100, (o.voix / n) * 100)}%"></i></div></div>`).join('')}
+      ${q.egalite ? '<span class="egal">Égalité : Nany tranchera</span>' : ''}</div>`).join('');
+  const det = n ? `<div class="detail"><div class="rubrique">Le choix de chacun</div>${r.detail.map(d => `<div class="pers"><h4>${esc(d.prenom)}</h4>
+      <p><b>Foie gras</b> ${esc(d.foie)}</p><p><b>Plat</b> ${esc(d.plat)} (${esc(d.garn)})</p><p><b>Cocktail</b> ${esc(d.cocktails)}</p><p><b>Dessert</b> ${esc(d.dessert)}</p>
+      ${d.remarques ? `<p><b>Remarque</b> ${esc(d.remarques)}</p>` : ''}</div>`).join('')}</div>` : '';
+  const retour = !r.clos ? `<div class="liens"><button type="button" class="lien" data-act="revoter">${etat.prenom ? 'Modifier mon vote' : 'Voter'}</button></div>` : '';
+  app.querySelector('.etape .wrap').innerHTML = titre('Les résultats', '') + part + qs + det + retour;
+}
+
+rendre();
+</script>
+<script>
+if (D.jeton) fetch(D.api + '?api=etat&t=' + encodeURIComponent(D.jeton)).then(r => r.json()).then(o => {
+  if (!o.ok) return;
+  D.votants = o.r.votants;
+  if (o.r.clos) { D.clos = true; if (etat.etape === 0) rendre(); }
+  if (etat.etape === 1) rendre();
+}).catch(() => {});
+</script>
+
+</body>
+</html>
